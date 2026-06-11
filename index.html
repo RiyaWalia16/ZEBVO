@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Pulse Dashboard</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="pp-navbar d-flex align-items-center justify-content-between">
+    <a class="pp-brand" href="#">
+      <div class="pp-brand-icon">🛂</div>
+      <div>
+        <div class="pp-brand-text">Passport Pulse</div>
+        <div class="pp-brand-sub">Social Monitoring Dashboard</div>
+      </div>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+      <span class="pp-last-updated d-none d-md-inline" id="lastUpdated">
+        Last updated: —
+      </span>
+      <span class="pp-nav-badge">LIVE SIM</span>
+    </div>
+  </nav>
+
+  
+  <section class="pp-hero">
+    <div class="container">
+      <h1>
+        <span class="pp-live-dot"></span>
+        Passport Pulse Dashboard
+      </h1>
+      <p>
+        Prototype dashboard tracking passport-related social media posts from the last 24 hours.
+        Aggregates data from Twitter/X, Reddit, YouTube, LinkedIn, Facebook, and Instagram.
+        <span class="badge bg-warning text-dark ms-2" style="font-size:0.7rem;">Simulated Data</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="row g-3">
+
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon total"><i class="bi bi-collection"></i></div>
+            <div>
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label" data-i18n="stat_total">Total Posts</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon positive"><i class="bi bi-hand-thumbs-up"></i></div>
+            <div>
+              <div class="stat-value" id="statPositive">0</div>
+              <div class="stat-label" data-i18n="stat_positive">Positive</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon negative"><i class="bi bi-exclamation-triangle"></i></div>
+            <div>
+              <div class="stat-value" id="statNegative">0</div>
+              <div class="stat-label" data-i18n="stat_negative">Negative</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon neutral"><i class="bi bi-dash-circle"></i></div>
+            <div>
+              <div class="stat-value" id="statNeutral">0</div>
+              <div class="stat-label" data-i18n="stat_neutral">Neutral</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <div class="pp-toolbar">
+    <div class="container">
+      <div class="row g-2 align-items-center">
+
+        <div class="col-12 col-md-4">
+          <div class="pp-search-wrap">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search posts, platforms, categories…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-2">
+          <select class="pp-select w-100" id="filterPlatform">
+            <option value="">All Platforms</option>
+            <option value="Twitter/X">Twitter/X</option>
+            <option value="Reddit">Reddit</option>
+            <option value="YouTube">YouTube</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-2">
+          <select class="pp-select w-100" id="filterCategory">
+            <option value="">All Categories</option>
+            <option value="Application">Application</option>
+            <option value="Renewal">Renewal</option>
+            <option value="Visa">Visa</option>
+            <option value="Travel Issues">Travel Issues</option>
+            <option value="Government Announcement">Govt. Announcement</option>
+            <option value="Scam/Fraud">Scam/Fraud</option>
+            <option value="News">News</option>
+            <option value="Personal Experience">Personal Experience</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-1">
+          <select class="pp-select w-100" id="filterSentiment">
+            <option value="">Sentiment</option>
+            <option value="Positive">Positive</option>
+            <option value="Negative">Negative</option>
+            <option value="Neutral">Neutral</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-1">
+          <select class="pp-select w-100" id="sortBy">
+            <option value="date">By Date</option>
+            <option value="engagement">Engagement</option>
+            <option value="platform">Platform</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-8 col-md-2 d-flex gap-2 flex-wrap">
+
+          <div class="pp-lang-btn position-relative">
+            <button class="pp-btn pp-btn-secondary" id="btnTranslate" title="Change display language">
+              <i class="bi bi-translate"></i>
+              <span class="d-none d-lg-inline" id="activeLangLabel">EN</span>
+            </button>
+            <div class="lang-dropdown" id="langDropdown">
+              <div class="lang-option active" data-lang="en">🇬🇧 English</div>
+              <div class="lang-option" data-lang="hi">🇮🇳 Hindi</div>
+              <div class="lang-option" data-lang="pa">🇮🇳 Punjabi</div>
+              <div class="lang-option" data-lang="es">🇪🇸 Spanish</div>
+              <div class="lang-option" data-lang="fr">🇫🇷 French</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <main class="container pp-grid mt-3">
+
+    <div class="pp-results-bar">
+      <div class="pp-result-count" id="resultCount">
+        Showing <strong>—</strong> posts
+      </div>
+      <div>
+        <span id="clusterModeLabel" class="text-muted" style="font-size:0.8rem;"></span>
+      </div>
+    </div>
+
+    <div id="postsContainer"></div>
+
+  </main>
+
+
+  <div class="pp-toast-wrap" id="toastWrap"></div>
+
+  <footer class="pp-footer">
+    <div>
+      <strong style="color:#94a3b8;">Passport Pulse Dashboard</strong>|
+      Zebvo Assignment| Simulated data only, not affiliated with any government agency.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
